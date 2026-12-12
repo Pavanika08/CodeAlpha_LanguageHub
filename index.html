@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinguaLearn - Learn Every Language</title>
+
+  <!-- CSS CONNECTION -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =================================
+       1. ORIGINAL OPENING SPLASH SCREEN
+  ================================== -->
+
+  <section class="splash" id="splash">
+
+    <div class="splash-decoration decoration-one">✦</div>
+    <div class="splash-decoration decoration-two">✧</div>
+    <div class="splash-decoration decoration-three">✦</div>
+
+    <div class="splash-content">
+
+      <div class="brand-logo">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffd84d"/>
+              <stop offset="50%" stop-color="#ff4f91"/>
+              <stop offset="100%" stop-color="#42e4d0"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="100" cy="100" r="88" fill="white" opacity=".16"/>
+          <circle cx="100" cy="100" r="73"
+                  fill="url(#logoGradient)" stroke="white" stroke-width="5"/>
+
+          <path d="M48 65 Q74 55 100 72 Q126 55 152 65
+                   L152 135 Q126 125 100 142
+                   Q74 125 48 135 Z"
+                fill="white"/>
+
+          <path d="M100 72 L100 142"
+                stroke="#7c55d9" stroke-width="5" fill="none"/>
+
+          <path d="M61 85 Q79 78 91 87 M61 101 Q79 94 91 103
+                   M109 87 Q126 78 139 85 M109 103 Q126 94 139 101"
+                stroke="#ed4e91" stroke-width="4"
+                stroke-linecap="round" fill="none"/>
+
+          <text x="100" y="169" text-anchor="middle"
+                font-size="19" font-weight="900" fill="white">L</text>
+        </svg>
+      </div>
+
+      <h1 class="splash-title">
+        Lingua<span>Learn</span>
+      </h1>
+
+      <p class="splash-tagline">
+        Discover Languages. Connect the World.
+      </p>
+
+      <div class="loading-line">
+        <span></span>
+      </div>
+
+      <p class="loading-text">Preparing your learning journey...</p>
+
+    </div>
+  </section>
+
+
+  <!-- =================================
+       2. CREATE ACCOUNT AND LOGIN PAGE
+  ================================== -->
+
+  <section class="auth-page hidden" id="authPage">
+
+    <div class="auth-card">
+
+      <div class="auth-logo">
+        L<span>✦</span>
+      </div>
+
+      <h1>Welcome to LinguaLearn!</h1>
+
+      <p class="auth-subtitle">
+        Your journey to learning languages starts here.
+      </p>
+
+      <!-- REGISTER / LOGIN TABS -->
+
+      <div class="auth-tabs">
+
+        <button
+          type="button"
+          class="auth-tab active"
+          id="registerTab"
+          onclick="switchAuth('register')">
+          Create Account
+        </button>
+
+        <button
+          type="button"
+          class="auth-tab"
+          id="loginTab"
+          onclick="switchAuth('login')">
+          Login
+        </button>
+
+      </div>
+
+
+      <!-- CREATE ACCOUNT FORM -->
+
+      <form id="registerForm" onsubmit="registerAccount(event)">
+
+        <h2>Create your account 🎉</h2>
+
+        <label for="registerName">Your name</label>
+        <input
+          type="text"
+          id="registerName"
+          placeholder="Enter your name"
+          required
+          minlength="2">
+
+        <label for="registerEmail">Email address</label>
+        <input
+          type="email"
+          id="registerEmail"
+          placeholder="Enter your email"
+          required>
+
+        <label for="registerPassword">Create password</label>
+        <input
+          type="password"
+          id="registerPassword"
+          placeholder="At least 8 characters"
+          minlength="8"
+          required>
+
+        <label for="confirmPassword">Confirm password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Enter password again"
+          minlength="8"
+          required>
+
+        <label class="terms-label">
+          <input type="checkbox" id="agreeTerms" required>
+          <span>I agree to create a demo account on this device.</span>
+        </label>
+
+        <button type="submit" class="auth-submit">
+          Create Account →
+        </button>
+
+        <p id="registerMessage" class="auth-message"></p>
+
+        <p class="switch-text">
+          Already have an account?
+          <button type="button" onclick="switchAuth('login')">
+            Login
+          </button>
+        </p>
+
+      </form>
+
+
+      <!-- LOGIN FORM -->
+
+      <form id="loginForm" class="hidden" onsubmit="loginAccount(event)">
+
+        <h2>Welcome Back! 👋</h2>
+
+        <label for="loginEmail">Email address</label>
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Enter your email"
+          required>
+
+        <label for="loginPassword">Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter your password"
+          required>
+
+        <button type="submit" class="auth-submit">
+          Login →
+        </button>
+
+        <p id="loginMessage" class="auth-message"></p>
+
+        <p class="switch-text">
+          Don't have an account?
+          <button type="button" onclick="switchAuth('register')">
+            Create Account
+          </button>
+        </p>
+
+      </form>
+
+      <p class="demo-note">
+        Demo account information stays in this browser.
+        This is not secure production authentication.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- =================================
+       3. MAIN LEARNING WEBSITE
+  ================================== -->
+
+  <div class="app hidden" id="app">
+
+    <!-- TOP HEADER -->
+
+    <header class="topbar">
+
+      <div class="mini-brand">
+
+        <div class="mini-logo">
+          L<span>✦</span>
+        </div>
+
+        <div>
+          <h2>LinguaLearn</h2>
+          <small>Learn Every Language</small>
+        </div>
+
+      </div>
+
+      <div class="xp-pill">
+        ⭐ <span id="xp">0</span> XP
+      </div>
+
+    </header>
+
+
+    <main>
+
+      <!-- =================================
+           HOME PAGE
+      ================================== -->
+
+      <section class="page active" id="homePage">
+
+        <div class="welcome-banner">
+
+          <div>
+
+            <p class="eyebrow">WELCOME TO YOUR WORLD</p>
+
+            <h1>
+              Learn a New Language.
+              Open a New World! 🌍
+            </h1>
+
+            <p>
+              Discover words, explore cultures and
+              improve your language skills every day.
+            </p>
+
+            <button
+              class="primary-btn"
+              onclick="showPage('explorePage')">
+              Start Learning →
+            </button>
+
+          </div>
+
+          <div class="welcome-art">🌎📚</div>
+
+        </div>
+
+
+        <!-- DAILY CHALLENGE -->
+
+        <div class="section-heading">
+          <h2>🔥 Daily Challenge</h2>
+          <span class="challenge-icon">🏆</span>
+        </div>
+
+        <div class="challenge-card">
+
+          <div>
+            <h3 id="challengeTitle">
+              Today's language challenge
+            </h3>
+
+            <p id="challengeStatus">
+              Complete your daily quiz and earn XP!
+            </p>
+          </div>
+
+          <button class="primary-btn" onclick="startQuiz()">
+            Play Quiz
+          </button>
+
+        </div>
+
+
+        <!-- POPULAR LANGUAGES -->
+
+        <div class="section-heading">
+
+          <h2>🌟 Popular Languages</h2>
+
+          <button
+            class="text-btn"
+            onclick="showPage('explorePage')">
+            See all →
+          </button>
+
+        </div>
+
+        <div class="language-grid" id="homeLanguages"></div>
+
+
+        <!-- LEARNING TIP -->
+
+        <div class="tip-card">
+
+          <span>💡</span>
+
+          <div>
+            <h3>Today's Learning Tip</h3>
+
+            <p>
+              Learn at least five new words every day.
+              Small steps create big progress!
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =================================
+           EXPLORE PAGE
+      ================================== -->
+
+      <section class="page" id="explorePage">
+
+        <div class="page-heading">
+
+          <p class="eyebrow">EXPLORE THE WORLD</p>
+
+          <h1>Explore Languages 🌍</h1>
+
+          <p>
+            Choose your favourite language and start learning.
+          </p>
+
+        </div>
+
+        <input
+          type="text"
+          class="search-input"
+          id="languageFilter"
+          placeholder="🔍 Search any language..."
+          oninput="renderLanguages()">
+
+        <div class="language-grid" id="languageGrid"></div>
+
+      </section>
+
+
+      <!-- =================================
+           LANGUAGE LESSON PAGE
+      ================================== -->
+
+      <section class="page" id="lessonPage">
+
+        <button
+          class="back-btn"
+          onclick="showPage('explorePage')">
+          ← Back to Explore
+        </button>
+
+        <div id="lessonContent"></div>
+
+      </section>
+
+
+      <!-- =================================
+           SEARCH PAGE
+      ================================== -->
+
+      <section class="page" id="searchPage">
+
+        <div class="page-heading">
+
+          <p class="eyebrow">WORD DISCOVERY</p>
+
+          <h1>Search & Translate 🔍</h1>
+
+          <p>
+            Find meanings and translations in different languages.
+          </p>
+
+        </div>
+
+        <label for="wordSearch">
+          Enter an English word or sentence
+        </label>
+
+        <input
+          type="text"
+          id="wordSearch"
+          class="search-input"
+          placeholder="Example: Hello, Thank you, Good morning...">
+
+        <label for="searchLanguage">
+          Select your language
+        </label>
+
+        <select
+          id="searchLanguage"
+          class="search-input">
+        </select>
+
+        <button
+          class="primary-btn full-btn"
+          onclick="translateWord()">
+          Search Meaning →
+        </button>
+
+        <div
+          class="translation-result"
+          id="translationResult">
+          Your translation will appear here.
+        </div>
+
+      </section>
+
+
+      <!-- =================================
+           PROFILE PAGE
+      ================================== -->
+
+      <section class="page" id="profilePage">
+
+        <div class="page-heading">
+
+          <p class="eyebrow">YOUR LEARNING SPACE</p>
+
+          <h1>My Profile 👤</h1>
+
+        </div>
+
+
+        <div class="profile-card">
+
+          <div class="profile-avatar" id="profileAvatar">
+            🌟
+          </div>
+
+          <h2 id="profileName">Language Learner</h2>
+
+          <p id="profileEmail"></p>
+
+          <div class="stats-grid">
+
+            <div class="stat-card">
+              <strong id="profileXP">0</strong>
+              <span>Total XP</span>
+            </div>
+
+            <div class="stat-card">
+              <strong id="learnedCount">0</strong>
+              <span>Languages explored</span>
+            </div>
+
+            <div class="stat-card">
+              <strong id="quizCount">0</strong>
+              <span>Quizzes completed</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- EDIT PROFILE -->
+
+        <div class="section-heading">
+          <h2>Edit Profile</h2>
+        </div>
+
+        <label for="nameInput">Change your name</label>
+
+        <input
+          type="text"
+          id="nameInput"
+          class="search-input"
+          placeholder="Enter your name">
+
+        <button
+          class="primary-btn full-btn"
+          onclick="saveName()">
+          Save Name
+        </button>
+
+
+        <!-- PROFILE AVATARS -->
+
+        <div class="section-heading">
+          <h2>Choose Your Avatar</h2>
+        </div>
+
+        <div class="avatar-list">
+
+          <button onclick="chooseAvatar('🌟')">🌟</button>
+          <button onclick="chooseAvatar('😊')">😊</button>
+          <button onclick="chooseAvatar('🐼')">🐼</button>
+          <button onclick="chooseAvatar('🐱')">🐱</button>
+          <button onclick="chooseAvatar('🦋')">🦋</button>
+          <button onclick="chooseAvatar('🌈')">🌈</button>
+          <button onclick="chooseAvatar('🚀')">🚀</button>
+          <button onclick="chooseAvatar('🐻')">🐻</button>
+          <button onclick="chooseAvatar('🌸')">🌸</button>
+          <button onclick="chooseAvatar('🦄')">🦄</button>
+
+        </div>
+
+
+        <button class="logout-btn" onclick="logoutAccount()">
+          Log Out
+        </button>
+
+      </section>
+
+
+      <!-- =================================
+           QUIZ PAGE
+      ================================== -->
+
+      <section class="page" id="quizPage">
+
+        <div class="quiz-top">
+
+          <button
+            class="back-btn"
+            onclick="showPage('homePage')">
+            ← Exit Quiz
+          </button>
+
+          <span id="quizProgress">
+            Question 1 of 5
+          </span>
+
+        </div>
+
+
+        <div class="progress-track">
+          <span id="progressBar"></span>
+        </div>
+
+
+        <div class="quiz-card">
+
+          <p class="eyebrow">DAILY LANGUAGE QUIZ</p>
+
+          <h2 id="quizQuestion">
+            Your question will appear here.
+          </h2>
+
+          <div
+            class="quiz-options"
+            id="quizOptions">
+          </div>
+
+          <p
+            class="quiz-feedback"
+            id="quizFeedback">
+          </p>
+
+          <button
+            class="primary-btn hidden"
+            id="nextQuestionBtn"
+            onclick="nextQuestion()">
+            Next Question →
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- =================================
+           QUIZ RESULT PAGE
+      ================================== -->
+
+      <section class="page" id="quizResultPage">
+
+        <div class="result-card" id="quizResult">
+
+          <div class="result-emoji">🏆</div>
+
+          <h1>Quiz Completed!</h1>
+
+          <p>Your results will appear here.</p>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- =================================
+         BOTTOM NAVIGATION
+    ================================== -->
+
+    <nav class="bottom-nav">
+
+      <button
+        class="nav-item active"
+        onclick="showPage('homePage', this)">
+
+        <span>🏠</span>
+        <small>Home</small>
+
+      </button>
+
+
+      <button
+        class="nav-item"
+        onclick="showPage('explorePage', this)">
+
+        <span>🌍</span>
+        <small>Explore</small>
+
+      </button>
+
+
+      <button
+        class="nav-item"
+        onclick="showPage('searchPage', this)">
+
+        <span>🔍</span>
+        <small>Search</small>
+
+      </button>
+
+
+      <button
+        class="nav-item"
+        onclick="showPage('profilePage', this)">
+
+        <span>👤</span>
+        <small>Profile</small>
+
+      </button>
+
+    </nav>
+
+  </div>
+
+
+  <!-- JAVASCRIPT CONNECTION -->
+  <script src="script.js"></script>
+
+</body>
+</html>
